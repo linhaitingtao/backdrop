@@ -20,15 +20,21 @@
   "screenshots": [
     {
       "path": "media/screenshot-dark.png",
-      "alt": "Orca in its dark theme with a chosen mountain image behind the terminal and the Backdrop panel open in the right sidebar",
-      "caption": "Backdrop Dark with a chosen image",
+      "alt": "Orca in its dark theme with a chosen illustration behind the terminal and the Backdrop panel open on the right",
+      "caption": "Backdrop Dark with a chosen illustration",
       "theme": "dark"
     },
     {
       "path": "media/screenshot-light.png",
-      "alt": "Orca in its light theme with the same mountain image veiled in white behind the terminal",
+      "alt": "Orca in its light theme with the same illustration under a pale tint and the Backdrop panel open on the right",
       "caption": "Backdrop Light: the tint follows the theme",
       "theme": "light"
+    },
+    {
+      "path": "media/screenshot-orca-css-patch.png",
+      "alt": "Backdrop and orca-css-patch on Windows, with the wallpaper visible through the top bar, app rail, sidebars, terminal and project explorer",
+      "caption": "Backdrop with orca-css-patch on Windows",
+      "theme": "dark"
     }
   ],
   "engines": {

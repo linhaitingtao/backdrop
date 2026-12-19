@@ -8,10 +8,23 @@ Backdrop puts an image of your choice behind Orca's terminals and agent chats. T
 a tint made from the active theme's background color, so it follows light and dark mode and text
 stays readable.
 
-This fork adds a transparent panel background so Backdrop blends into the glass layout provided by
-[orca-css-patch](https://github.com/linhaitingtao/orca-css-patch) on Windows.
+This fork keeps Backdrop's panel background transparent and is designed to blend into the glass
+layout provided by [orca-css-patch](https://github.com/linhaitingtao/orca-css-patch) on Windows.
 
-![Backdrop and orca-css-patch together, with the wallpaper visible through the terminal, app rail, sidebars and Backdrop panel](media/screenshot-orca-css-patch.png)
+## Screenshots
+
+The screenshots use the same chosen illustration to show the theme tint and the optional glass
+layout while keeping the wallpaper visible.
+
+| Backdrop Dark | Backdrop Light |
+| --- | --- |
+| ![Orca in its dark theme with a chosen illustration behind the terminal and the Backdrop panel open on the right](media/screenshot-dark.png) | ![Orca in its light theme with the same illustration under a pale tint and the Backdrop panel open on the right](media/screenshot-light.png) |
+| **Backdrop Dark:** the image under the dark palette, with its preview and controls in the Backdrop panel. | **Backdrop Light:** the same image and panel with a pale tint that follows the light theme. |
+
+![Backdrop and orca-css-patch on Windows, with the wallpaper visible through the top bar, app rail, sidebars, terminal and project explorer](media/screenshot-orca-css-patch.png)
+
+*Backdrop with orca-css-patch on Windows: the optional patch extends the wallpaper through Orca's
+surrounding glass surfaces. Backdrop also works on its own.*
 
 ## What it does
 
