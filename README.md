@@ -1,12 +1,17 @@
 # Backdrop
 
+> **Fork notice:** This project is a fork of
+> [Irozuku/backdrop](https://github.com/Irozuku/backdrop). The original project
+> provides the core Backdrop plugin, themes and panel.
+
 Backdrop puts an image of your choice behind Orca's terminals and agent chats. The image sits under
 a tint made from the active theme's background color, so it follows light and dark mode and text
 stays readable.
 
-![Backdrop Dark with a chosen image behind the terminal](media/screenshot-dark.png)
+This fork adds a transparent panel background so Backdrop blends into the glass layout provided by
+[orca-css-patch](https://github.com/linhaitingtao/orca-css-patch) on Windows.
 
-![Backdrop Light: the same image under a light tint](media/screenshot-light.png)
+![Backdrop and orca-css-patch together, with the wallpaper visible through the terminal, app rail, sidebars and Backdrop panel](media/screenshot-orca-css-patch.png)
 
 ## What it does
 
@@ -17,8 +22,41 @@ stays readable.
 - Lets you set opacity, blur, fit (cover, contain or tile) and position, and turn the image on or
   off. Everything is saved and survives restarts.
 - Ships with a built-in abstract image, used until you pick your own.
+- Uses a transparent panel background in this fork so the wallpaper and glass surfaces remain
+  visible behind the controls.
 - Works offline: no network requests, no telemetry, no tracking. Your image never leaves your
   computer.
+
+## Use with orca-css-patch
+
+[orca-css-patch](https://github.com/linhaitingtao/orca-css-patch) is an optional companion project
+for Windows. It is not another Orca plugin: it injects user CSS into Orca's desktop renderer.
+
+The two projects have separate jobs:
+
+| Project             | Responsibility                                                                                                                  |
+| ------------------- | ------------------------------------------------------------------------------------------------------------------------------- |
+| Backdrop            | Prepares the image, writes the theme background and saves your appearance settings.                                             |
+| orca-css-patch      | Makes Orca's app rail, sidebars, top bars and plugin-panel host translucent with blurred glass so the Backdrop wallpaper shows through. |
+
+Neither project requires the other. Backdrop works on its own, but Orca limits a theme background
+to terminals and agent chats. With orca-css-patch, the same wallpaper also appears through Orca's
+surrounding glass surfaces while controls stay readable. The patch's current styles activate only
+while a Backdrop theme is active and **Reduce visual effects** is off.
+
+### Set up both
+
+1. Install and configure Backdrop as described below, then select **Backdrop Dark** and/or
+   **Backdrop Light** in **Settings → Appearance**.
+2. On Windows, follow the [orca-css-patch README](https://github.com/linhaitingtao/orca-css-patch)
+   to apply the patch and keep its `custom.css` synchronized.
+3. Keep **Reduce visual effects** off in Orca.
+4. Press **Ctrl+Shift+R** after changing the image or blur, or when the two projects need Orca to
+   repaint.
+
+orca-css-patch is an unofficial patch that modifies Orca's `app.asar`. An Orca update can overwrite
+that patch, so it may need to be reapplied according to that project's instructions. Backdrop
+continues to work without it.
 
 ## Set it up
 
@@ -84,7 +122,7 @@ Backdrop needs to rewrite its own theme files to show your image, and Orca only 
 plugin loaded from a folder on your computer:
 
 ```sh
-git clone https://github.com/Irozuku/backdrop.git
+git clone https://github.com/linhaitingtao/backdrop.git
 orca plugin dev load ./backdrop
 ```
 
@@ -106,9 +144,11 @@ image behind the interface is an app theme's `background`, so Backdrop is built 
   development folder's themes when they change.
 - Orca paints the image on the window body and veils it with the theme's `--background` color.
   The opacity setting is that veil, which is why the tint follows light and dark mode.
-- **The image shows only through terminals and agent chats**, and only while the terminal
-  **Background opacity** is below 100%. Sidebars, editors, tab bars and settings pages stay
-  opaque. This is Orca's own rule for theme backgrounds and keeps them readable.
+- **Backdrop alone shows the image only through terminals and agent chats**, and only while the
+  terminal **Background opacity** is below 100%. Sidebars, editors, tab bars and settings pages
+  stay opaque. This is Orca's own rule for theme backgrounds and keeps them readable. On Windows,
+  the optional orca-css-patch pairing adds translucent glass around the app rail, sidebars, top
+  bars and Backdrop panel.
 - **Orca never blurs theme backgrounds**, so Backdrop bakes the blur into the image when you
   pick it: the five blur levels are five prepared files.
 - **A new image needs a window reload.** Orca serves a theme's image at a fixed address, and the
